@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Tuần Hoàn Hóa Học</title>
+  <style>
+    /* --------------- Chung --------------- */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #f0f2f5; /* Màu nền chung */
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .periodic-table-container {
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    /* --------------- Bảng Nguyên Tố --------------- */
+    .element-grid {
+      display: grid;
+      /* 18 cột cho 18 nhóm */
+      grid-template-columns: repeat(18, 70px); /* Mỗi ô rộng 70px */
+      /* 7 hàng cho 7 chu kỳ chính */
+      grid-template-rows: repeat(7, 80px); /* Mỗi ô cao 80px */
+      gap: 4px; /* Khoảng cách giữa các ô */
+      margin: 0 auto;
+      border-collapse: collapse; /* Giảm khoảng cách nếu không dùng gap */
+      background-color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Ô trống để tạo khoảng cách */
+    .empty {
+      background-color: transparent;
+      border: none;
+    }
+
+    /* -------------- Định dạng ô nguyên tố -------------- */
+    .element {
+      border: 1px solid #d0d0d0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3px;
+      box-sizing: border-box;
+      cursor: default; /* Con trỏ mặc định */
+      border-radius: 5px;
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      font-size: 10px; /* Kích thước chữ mặc định */
+      color: #333;
+    }
+
+    .element:hover {
+      transform: translateY(-5px); /* Nâng nhẹ khi rê chuột */
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      z-index: 10; /* Đưa lên trên các phần tử khác */
+    }
+
+    .element .atomic-number {
+      font-size: 8px;
+      align-self: flex-start; /* Số nguyên tử căn trái trên */
+      margin-left: 2px;
+      margin-top: 2px;
+    }
+
+    .element .symbol {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 2px 0;
+    }
+
+    .element .name {
+      font-size: 9px;
+      text-transform: capitalize; /* Viết hoa chữ cái đầu */
+    }
+
+    .element .atomic-mass {
+      font-size: 8px;
+      margin-bottom: 2px;
+    }
+
+    /* -------------- Phân loại màu sắc -------------- */
+    /* Các nhóm tính chất */
+    .alkali-metal { background-color: #FF6666; } /* Đỏ nhạt */
+    .alkaline-earth-metal { background-color: #66FF66; } /* Xanh lá nhạt */
+    .transition-metal { background-color: #FFFF66; } /* Vàng nhạt */
+    .lanthanide { background-color: #FFCC66; } /* Cam nhạt */
+    .actinide { background-color: #FF99CC; } /* Hồng nhạt */
+    .post-transition-metal { background-color: #6699FF; } /* Xanh dương nhạt */
+    .metalloid { background-color: #CC66FF; } /* Tím nhạt */
+    .reactive-nonmetal { background-color: #66FFFF; } /* Xanh ngọc nhạt */
+    .halogen { background-color: #00CED1; } /* Xanh mòng két (Teal) */
+    .noble-gas { background-color: #9966FF; } /* Tím sẫm */
+    .hydrogen { background-color: #CCCCCC; } /* Xám */
+
+    /* -------------- Vị trí các nguyên tố -------------- */
+    /* Chu kỳ 1 */
+    .element.H { grid-column: 1; grid-row: 1; }
+    .element.He { grid-column: 18; grid-row: 1; }
+
+    /* Chu kỳ 2 */
+    .element.Li { grid-column: 1; grid-row: 2; }
+    .element.Be { grid-column: 2; grid-row: 2; }
+    .element.B { grid-column: 13; grid-row: 2; }
+    .element.C { grid-column: 14; grid-row: 2; }
+    .element.N { grid-column: 15; grid-row: 2; }
+    .element.O { grid-column: 16; grid-row: 2; }
+    .element.F { grid-column: 17; grid-row: 2; }
+    .element.Ne { grid-column: 18; grid-row: 2; }
+
+    /* Chu kỳ 3 */
+    .element.Na { grid-column: 1; grid-row: 3; }
+    .element.Mg { grid-column: 2; grid-row: 3; }
+    .element.Al { grid-column: 13; grid-row: 3; }
+    .element.Si { grid-column: 14; grid-row: 3; }
+    .element.P { grid-column: 15; grid-row: 3; }
+    .element.S { grid-column: 16; grid-row: 3; }
+    .element.Cl { grid-column: 17; grid-row: 3; }
+    .element.Ar { grid-column: 18; grid-row: 3; }
+
+    /* Chu kỳ 4 */
+    .element.K { grid-column: 1; grid-row: 4; }
+    .element.Ca { grid-column: 2; grid-row: 4; }
+    .element.Sc { grid-column: 3; grid-row: 4; }
+    .element.Ti { grid-column: 4; grid-row: 4; }
+    .element.V { grid-column: 5; grid-row: 4; }
+    .element.Cr { grid-column: 6; grid-row: 4; }
+    .element.Mn { grid-column: 7; grid-row: 4; }
+    .element.Fe { grid-column: 8; grid-row: 4; }
+    .element.Co { grid-column: 9; grid-row: 4; }
+    .element.Ni { grid-column: 10; grid-row: 4; }
+    .element.Cu { grid-column: 11; grid-row: 4; }
+    .element.Zn { grid-column: 12; grid-row: 4; }
+    .element.Ga { grid-column: 13; grid-row: 4; }
+    .element.Ge { grid-column: 14; grid-row: 4; }
+    .element.As { grid-column: 15; grid-row: 4; }
+    .element.Se { grid-column: 16; grid-row: 4; }
+    .element.Br { grid-column: 17; grid-row: 4; }
+    .element.Kr { grid-column: 18; grid-row: 4; }
+
+    /* Chu kỳ 5 - Tương tự Chu kỳ 4 */
+    .element.Rb { grid-column: 1; grid-row: 5; }
+    .element.Sr { grid-column: 2; grid-row: 5; }
+    .element.Y { grid-column: 3; grid-row: 5; }
+    .element.Zr { grid-column: 4; grid-row: 5; }
+    .element.Nb { grid-column: 5; grid-row: 5; }
+    .element.Mo { grid-column: 6; grid-row: 5; }
+    .element.Tc { grid-column: 7; grid-row: 5; }
+    .element.Ru { grid-column: 8; grid-row: 5; }
+    .element.Rh { grid-column: 9; grid-row: 5; }
+    .element.Pd { grid-column: 10; grid-row: 5; }
+    .element.Ag { grid-column: 11; grid-row: 5; }
+    .element.Cd { grid-column: 12; grid-row: 5; }
+    .element.In { grid-column: 13; grid-row: 5; }
+    .element.Sn { grid-column: 14; grid-row: 5; }
+    .element.Sb { grid-column: 15; grid-row: 5; }
+    .element.Te { grid-column: 16; grid-row: 5; }
+    .element.I { grid-column: 17; grid-row: 5; }
+    .element.Xe { grid-column: 18; grid-row: 5; }
+
+    /* Chu kỳ 6 - Bao gồm Lanthanides */
+    .element.Cs { grid-column: 1; grid-row: 6; }
+    .element.Ba { grid-column: 2; grid-row: 6; }
+    /* Lanthanides sẽ được đặt riêng phía dưới */
+    .element.La { grid-column: 3; grid-row: 8; } /* Vị trí tạm thời, sẽ được sắp xếp lại bằng CSS */
+    .element.Ce { grid-column: 4; grid-row: 8; }
+    .element.Pr { grid-column: 5; grid-row: 8; }
+    .element.Nd { grid-column: 6; grid-row: 8; }
+    .element.Pm { grid-column: 7; grid-row: 8; }
+    .element.Sm { grid-column: 8; grid-row: 8; }
+    .element.Eu { grid-column: 9; grid-row: 8; }
+    .element.Gd { grid-column: 10; grid-row: 8; }
+    .element.Tb { grid-column: 11; grid-row: 8; }
+    .element.Dy { grid-column: 12; grid-row: 8; }
+    .element.Ho { grid-column: 13; grid-row: 8; }
+    .element.Er { grid-column: 14; grid-row: 8; }
+    .element.Tm { grid-column: 15; grid-row: 8; }
+    .element.Yb { grid-column: 16; grid-row: 8; }
+    .element.Lu { grid-column: 17; grid-row: 8; }
+    /* Kết thúc chu kỳ 6 chính */
+    .element.Hf { grid-column: 4; grid-row: 6; } /* Bắt đầu từ nhóm 4 vì Lanthanides đã chiếm */
+    .element.Ta { grid-column: 5; grid-row: 6; }
+    .element.W { grid-column: 6; grid-row: 6; }
+    .element.Re { grid-column: 7; grid-row: 6; }
+    .element.Os { grid-column: 8; grid-row: 6; }
+    .element.Ir { grid-column: 9; grid-row: 6; }
+    .element.Pt { grid-column: 10; grid-row: 6; }
+    .element.Au { grid-column: 11; grid-row: 6; }
+    .element.Hg { grid-column: 12; grid-row: 6; }
+    .element.Tl { grid-column: 13; grid-row: 6; }
+    .element.Pb { grid-column: 14; grid-row: 6; }
+    .element.Bi { grid-column: 15; grid-row: 6; }
+    .element.Po { grid-column: 16; grid-row: 6; }
+    .element.At { grid-column: 17; grid-row: 6; }
+    .element.Rn { grid-column: 18; grid-row: 6; }
+
+    /* Chu kỳ 7 - Bao gồm Actinides */
+    .element.Fr { grid-column: 1; grid-row: 7; }
+    .element.Ra { grid-column: 2; grid-row: 7; }
+    /* Actinides sẽ được đặt riêng phía dưới */
+    .element.Ac { grid-column: 3; grid-row: 9; } /* Vị trí tạm thời */
+    .element.Th { grid-column: 4; grid-row: 9; }
+    .element.Pa { grid-column: 5; grid-row: 9; }
+    .element.U { grid-column: 6; grid-row: 9; }
+    .element.Np { grid-column: 7; grid-row: 9; }
+    .element.Pu { grid-column: 8; grid-row: 9; }
+    .element.Am { grid-column: 9; grid-row: 9; }
+    .element.Cm { grid-column: 10; grid-row: 9; }
+    .element.Bk { grid-column: 11; grid-row: 9; }
+    .element.Cf { grid-column: 12; grid-row: 9; }
+    .element.Es { grid-column: 13; grid-row: 9; }
+    .element.Fm { grid-column: 14; grid-row: 9; }
+    .element.Md { grid-column: 15; grid-row: 9; }
+    .element.No { grid-column: 16; grid-row: 9; }
+    .element.Lr { grid-column: 17; grid-row: 9; }
+    /* Kết thúc chu kỳ 7 chính */
+    .element.Rf { grid-column: 4; grid-row: 7; }
+    .element.Db { grid-column: 5; grid-row: 7; }
+    .element.Sg { grid-column: 6; grid-row: 7; }
+    .element.Bh { grid-column: 7; grid-row: 7; }
+    .element.Hs { grid-column: 8; grid-row: 7; }
+    .element.Mt { grid-column: 9; grid-row: 7; }
+    .element.Ds { grid-column: 10; grid-row: 7; }
+    .element.Rg { grid-column: 11; grid-row: 7; }
+    .element.Cn { grid-column: 12; grid-row: 7; }
+    /* Các nguyên tố còn lại có thể không có trong hiển thị này */
+
+    /* -------------- Khối Lanthanides và Actinides -------------- */
+    .lanthanides, .actinides {
+      display: grid;
+      grid-template-columns: repeat(15, 70px); /* Mỗi khối có 15 nguyên tố */
+      gap: 4px;
+      margin-top: 20px;
+    }
+    .lanthanides { grid-row: 8; grid-column: 3 / span 15; } /* Bắt đầu từ cột 3, chiếm 15 cột */
+    .actinides { grid-row: 9; grid-column: 3 / span 15; } /* Bắt đầu từ cột 3, chiếm 15 cột */
+
+    /* --------------- Chú giải (Legend) --------------- */
+    .legend {
+      margin-top: 40px;
+      width: 100%;
+      max-width: 800px; /* Chiều rộng tối đa */
+      text-align: left;
+      padding: 15px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Tự động chia cột */
+      gap: 15px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .legend-text {
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="periodic-table-container">
+    <h1>Bảng Tuần Hoàn Hóa Học</h1>
+
+    <div class="element-grid">
+      <!-- Chu kỳ 1 -->
+      <div class="element H hydrogen">
+        <div class="atomic-number">1</div>
+        <div class="symbol">H</div>
+        <div class="name">hydrogen</div>
+        <div class="atomic-mass">1.008</div>
+      </div>
+      <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+      <div class="element He noble-gas">
+        <div class="atomic-number">2</div>
+        <div class="symbol">He</div>
+        <div class="name">helium</div>
+        <div class="atomic-mass">4.0026</div>
+      </div>
+
+      <!-- Chu kỳ 2 -->
+      <div class="element Li alkali-metal">
+        <div class="atomic-number">3</div>
+        <div class="symbol">Li</div>
+        <div class="name">lithium</div>
+        <div class="atomic-mass">6.94</div>
+      </div>
+      <div class="element Be alkaline-earth-metal">
+        <div class="atomic-number">4</div>
+        <div class="symbol">Be</div>
+        <div class="name">beryllium</div>
+        <div class="atomic-mass">9.0122</div>
+      </div>
+      <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+      <div class="element B metalloid">
+        <div class="atomic-number">5</div>
+        <div class="symbol">B</div>
+        <div class="name">boron</div>
+        <div class="atomic-mass">10.81</div>
+      </div>
+      <div class="element C reactive-nonmetal">
+        <div class="atomic-number">6</div>
+        <div class="symbol">C</div>
+        <div class="name">carbon</div>
+        <div class="atomic-mass">12.011</div>
+      </div>
+      <div class="element N reactive-nonmetal">
+        <div class="atomic-number">7</div>
+        <div class="symbol">N</div>
+        <div class="name">nitrogen</div>
+        <div class="atomic-mass">14.007</div>
+      </div>
+      <div class="element O reactive-nonmetal">
+        <div class="atomic-number">8</div>
+        <div class="symbol">O</div>
+        <div class="name">oxygen</div>
+        <div class="atomic-mass">15.999</div>
+      </div>
+      <div class="element F halogen">
+        <div class="atomic-number">9</div>
+        <div class="symbol">F</div>
+        <div class="name">fluorine</div>
+        <div class="atomic-mass">18.998</div>
+      </div>
+      <div class="element Ne noble-gas">
+        <div class="atomic-number">10</div>
+        <div class="symbol">Ne</div>
+        <div class="name">neon</div>
+        <div class="atomic-mass">20.180</div>
+      </div>
+
+      <!-- Chu kỳ 3 -->
+      <div class="element Na alkali-metal">
+        <div class="atomic-number">11</div>
+        <div class="symbol">Na</div>
+        <div class="name">sodium</div>
+        <div class="atomic-mass">22.990</div>
+      </div>
+      <div class="element Mg alkaline-earth-metal">
+        <div class="atomic-number">12</div>
+        <div class="symbol">Mg</div>
+        <div class="name">magnesium</div>
+        <div class="atomic-mass">24.305</div>
+      </div>
+      <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+      <div class="element Al post-transition-metal">
+        <div class="atomic-number">13</div>
+        <div class="symbol">Al</div>
+        <div class="name">aluminum</div>
+        <div class="atomic-mass">26.982</div>
+      </div>
+      <div class="element Si metalloid">
+        <div class="atomic-number">14</div>
+        <div class="symbol">Si</div>
+        <div class="name">silicon</div>
+        <div class="atomic-mass">28.085</div>
+      </div>
+      <div class="element P reactive-nonmetal">
+        <div class="atomic-number">15</div>
+        <div class="symbol">P</div>
+        <div class="name">phosphorus</div>
+        <div class="atomic-mass">30.974</div>
+      </div>
+      <div class="element S reactive-nonmetal">
+        <div class="atomic-number">16</div>
+        <div class="symbol">S</div>
+        <div class="name">sulfur</div>
+        <div class="atomic-mass">32.06</div>
+      </div>
+      <div class="element Cl halogen">
+        <div class="atomic-number">17</div>
+        <div class="symbol">Cl</div>
+        <div class="name">chlorine</div>
+        <div class="atomic-mass">35.45</div>
+      </div>
+      <div class="element Ar noble-gas">
+        <div class="atomic-number">18</div>
+        <div class="symbol">Ar</div>
+        <div class="name">argon</div>
+        <div class="atomic-mass">39.948</div>
+      </div>
+
+      <!-- Chu kỳ 4 -->
+      <div class="element K alkali-metal">
+        <div class="atomic-number">19</div>
+        <div class="symbol">K</div>
+        <div class="name">potassium</div>
+        <div class="atomic-mass">39.098</div>
+      </div>
+      <div class="element Ca alkaline-earth-metal">
+        <div class="atomic-number">20</div>
+        <div class="symbol">Ca</div>
+        <div class="name">calcium</div>
+        <div class="atomic-mass">40.078</div>
+      </div>
+      <div class="element Sc transition-metal">
+        <div class="atomic-number">21</div>
+        <div class="symbol">Sc</div>
+        <div class="name">scandium</div>
+        <div class="atomic-mass">44.956</div>
+      </div>
+      <div class="element Ti transition-metal">
+        <div class="atomic-number">22</div>
+        <div class="symbol">Ti</div>
+        <div class="name">titanium</div>
+        <div class="atomic-mass">47.867</div>
+      </div>
+      <div class="element V transition-metal">
+        <div class="atomic-number">23</div>
+        <div class="symbol">V</div>
+        <div class="name">vanadium</div>
+        <div class="atomic-mass">50.942</div>
+      </div>
+      <div class="element Cr transition-metal">
+        <div class="atomic-number">24</div>
+        <div class="symbol">Cr</div>
+        <div class="name">chromium</div>
+        <div class="atomic-mass">51.996</div>
+      </div>
+      <div class="element Mn transition-metal">
+        <div class="atomic-number">25</div>
+        <div class="symbol">Mn</div>
+        <div class="name">manganese</div>
+        <div class="atomic-mass">54.938</div>
+      </div>
+      <div class="element Fe transition-metal">
+        <div class="atomic-number">26</div>
+        <div class="symbol">Fe</div>
+        <div class="name">iron</div>
+        <div class="atomic-mass">55.845</div>
+      </div>
+      <div class="element Co transition-metal">
+        <div class="atomic-number">27</div>
+        <div class="symbol">Co</div>
+        <div class="name">cobalt</div>
+        <div class="atomic-mass">58.933</div>
+      </div>
+      <div class="element Ni transition-metal">
+        <div class="atomic-number">28</div>
+        <div class="symbol">Ni</div>
+        <div class="name">nickel</div>
+        <div class="atomic-mass">58.693</div>
+      </div>
+      <div class="element Cu transition-metal">
+        <div class="atomic-number">29</div>
+        <div class="symbol">Cu</div>
+        <div class="name">copper</div>
+        <div class="atomic-mass">63.546</div>
+      </div>
+      <div class="element Zn transition-metal">
+        <div class="atomic-number">30</div>
+        <div class="symbol">Zn</div>
+        <div class="name">zinc</div>
+        <div class="atomic-mass">65.38</div>
+      </div>
+      <div class="element Ga post-transition-metal">
+        <div class="atomic-number">31</div>
+        <div class="symbol">Ga</div>
+        <div class="name">gallium</div>
+        <div class="atomic-mass">69.723</div>
+      </div>
+      <div class="element Ge metalloid">
+        <div class="atomic-number">32</div>
+        <div class="symbol">Ge</div>
+        <div class="name">germanium</div>
+        <div class="atomic-mass">72.630</div>
+      </div>
+      <div class="element As metalloid">
+        <div class="atomic-number">33</div>
+        <div class="symbol">As</div>
+        <div class="name">arsenic</div>
+        <div class="atomic-mass">74.922</div>
+      </div>
+      <div class="element Se reactive-nonmetal">
+        <div class="atomic-number">34</div>
+        <div class="symbol">Se</div>
+        <div class="name">selenium</div>
+        <div class="atomic-mass">78.971</div>
+      </div>
+      <div class="element Br halogen">
+        <div class="atomic-number">35</div>
+        <div class="symbol">Br</div>
+        <div class="name">bromine</div>
+        <div class="atomic-mass">79.904</div>
+      </div>
+      <div class="element Kr noble-gas">
+        <div class="atomic-number">36</div>
+        <div class="symbol">Kr</div>
+        <div class="name">krypton</div>
+        <div class="atomic-mass">83.798</div>
+      </div>
+
+      <!-- Chu kỳ 5 - Tương tự Chu kỳ 4 -->
+      <div class="element Rb alkali-metal">
+        <div class="atomic-number">37</div>
+        <div class="symbol">Rb</div>
+        <div class="name">rubidium</div>
+        <div class="atomic-mass">85.468</div>
+      </div>
+      <div class="element Sr alkaline-earth-metal">
+        <div class="atomic-number">38</div>
+        <div class="symbol">Sr</div>
+        <div class="name">strontium</div>
+        <div class="atomic-mass">87.62</div>
+      </div>
+      <div class="element Y transition-metal">
+        <div class="atomic-number">39</div>
+        <div class="symbol">Y</div>
+        <div class="name">yttrium</div>
+        <div class="atomic-mass">88.906</div>
+      </div>
+      <div class="element Zr transition-metal">
+        <div class="atomic-number">40</div>
+        <div class="symbol">Zr</div>
+        <div class="name">zirconium</div>
+        <div class="atomic-mass">91.224</div>
+      </div>
+      <div class="element Nb transition-metal">
+        <div class="atomic-number">41</div>
+        <div class="symbol">Nb</div>
+        <div class="name">niobium</div>
+        <div class="atomic-mass">92.906</div>
+      </div>
+      <div class="element Mo transition-metal">
+        <div class="atomic-number">42</div>
+        <div class="symbol">Mo</div>
+        <div class="name">molybdenum</div>
+        <div class="atomic-mass">95.95</div>
+      </div>
+      <div class="element Tc transition-metal">
+        <div class="atomic-number">43</div>
+        <div class="symbol">Tc</div>
+        <div class="name">technetium</div>
+        <div class="atomic-mass">[98]</div>
+      </div>
+      <div class="element Ru transition-metal">
+        <div class="atomic-number">44</div>
+        <div class="symbol">Ru</div>
+        <div class="name">ruthenium</div>
+        <div class="atomic-mass">101.07</div>
+      </div>
+      <div class="element Rh transition-metal">
+        <div class="atomic-number">45</div>
+        <div class="symbol">Rh</div>
+        <div class="name">rhodium</div>
+        <div class="atomic-mass">102.91</div>
+      </div>
+      <div class="element Pd transition-metal">
+        <div class="atomic-number">46</div>
+        <div class="symbol">Pd</div>
+        <div class="name">palladium</div>
+        <div class="atomic-mass">106.42</div>
+      </div>
+      <div class="element Ag transition-metal">
+        <div class="atomic-number">47</div>
+        <div class="symbol">Ag</div>
+        <div class="name">silver</div>
+        <div class="atomic-mass">107.87</div>
+      </div>
+      <div class="element Cd transition-metal">
+        <div class="atomic-number">48</div>
+        <div class="symbol">Cd</div>
+        <div class="name">cadmium</div>
+        <div class="atomic-mass">112.41</div>
+      </div>
+      <div class="element In post-transition-metal">
+        <div class="atomic-number">49</div>
+        <div class="symbol">In</div>
+        <div class="name">indium</div>
+        <div class="atomic-mass">114.82</div>
+      </div>
+      <div class="element Sn post-transition-metal">
+        <div class="atomic-number">50</div>
+        <div class="symbol">Sn</div>
+        <div class="name">tin</div>
+        <div class="atomic-mass">118.71</div>
+      </div>
+      <div class="element Sb metalloid">
+        <div class="atomic-number">51</div>
+        <div class="symbol">Sb</div>
+        <div class="name">antimony</div>
+        <div class="atomic-mass">121.76</div>
+      </div>
+      <div class="element Te metalloid">
+        <div class="atomic-number">52</div>
+        <div class="symbol">Te</div>
+        <div class="name">tellurium</div>
+        <div class="atomic-mass">127.60</div>
+      </div>
+      <div class="element I halogen">
+        <div class="atomic-number">53</div>
+        <div class="symbol">I</div>
+        <div class="name">iodine</div>
+        <div class="atomic-mass">126.90</div>
+      </div>
+      <div class="element Xe noble-gas">
+        <div class="atomic-number">54</div>
+        <div class="symbol">Xe</div>
+        <div class="name">xenon</div>
+        <div class="atomic-mass">131.29</div>
+      </div>
+
+      <!-- Chu kỳ 6 (chính) -->
+      <div class="element Cs alkali-metal">
+        <div class="atomic-number">55</div>
+        <div class="symbol">Cs</div>
+        <div class="name">cesium</div>
+        <div class="atomic-mass">132.91</div>
+      </div>
+      <div class="element Ba alkaline-earth-metal">
+        <div class="atomic-number">56</div>
+        <div class="symbol">Ba</div>
+        <div class="name">barium</div>
+        <div class="atomic-mass">137.33</div>
+      </div>
+      <!-- Lanthanides block sẽ được đặt ở row 8, col 3-17 -->
+      <div class="empty"></div> <!-- Placeholder for Lanthanides group -->
+      <div class="element Hf transition-metal">
+        <div class="atomic-number">72</div>
+        <div class="symbol">Hf</div>
+        <div class="name">hafnium</div>
+        <div class="atomic-mass">178.49</div>
+      </div>
+      <div class="element Ta transition-metal">
+        <div class="atomic-number">73</div>
+        <div class="symbol">Ta</div>
+        <div class="name">tantalum</div>
+        <div class="atomic-mass">180.95</div>
+      </div>
+      <div class="element W transition-metal">
+        <div class="atomic-number">74</div>
+        <div class="symbol">W</div>
+        <div class="name">tungsten</div>
+        <div class="atomic-mass">183.84</div>
+      </div>
+      <div class="element Re transition-metal">
+        <div class="atomic-number">75</div>
+        <div class="symbol">Re</div>
+        <div class="name">rhenium</div>
+        <div class="atomic-mass">186.21</div>
+      </div>
+      <div class="element Os transition-metal">
+        <div class="atomic-number">76</div>
+        <div class="symbol">Os</div>
+        <div class="name">osmium</div>
+        <div class="atomic-mass">190.23</div>
+      </div>
+      <div class="element Ir transition-metal">
+        <div class="atomic-number">77</div>
+        <div class="symbol">Ir</div>
+        <div class="name">iridium</div>
+        <div class="atomic-mass">192.22</div>
+      </div>
+      <div class="element Pt transition-metal">
+        <div class="atomic-number">78</div>
+        <div class="symbol">Pt</div>
+        <div class="name">platinum</div>
+        <div class="atomic-mass">195.08</div>
+      </div>
+      <div class="element Au transition-metal">
+        <div class="atomic-number">79</div>
+        <div class="symbol">Au</div>
+        <div class="name">gold</div>
+        <div class="atomic-mass">196.97</div>
+      </div>
+      <div class="element Hg transition-metal">
+        <div class="atomic-number">80</div>
+        <div class="symbol">Hg</div>
+        <div class="name">mercury</div>
+        <div class="atomic-mass">200.59</div>
+      </div>
+      <div class="element Tl post-transition-metal">
+        <div class="atomic-number">81</div>
+        <div class="symbol">Tl</div>
+        <div class="name">thallium</div>
+        <div class="atomic-mass">204.38</div>
+      </div>
+      <div class="element Pb post-transition-metal">
+        <div class="atomic-number">82</div>
+        <div class="symbol">Pb</div>
+        <div class="name">lead</div>
+        <div class="atomic-mass">207.2</div>
+      </div>
+      <div class="element Bi post-transition-metal">
+        <div class="atomic-number">83</div>
+        <div class="symbol">Bi</div>
+        <div class="name">bismuth</div>
+        <div class="atomic-mass">208.98</div>
+      </div>
+      <div class="element Po post-transition-metal">
+        <div class="atomic-number">84</div>
+        <div class="symbol">Po</div>
+        <div class="name">polonium</div>
+        <div class="atomic-mass">[209]</div>
+      </div>
+      <div class="element At metalloid">
+        <div class="atomic-number">85</div>
+        <div class="symbol">At</div>
+        <div class="name">astatine</div>
+        <div class="atomic-mass">[210]</div>
+      </div>
+      <div class="element Rn noble-gas">
+        <div class="atomic-number">86</div>
+        <div class="symbol">Rn</div>
+        <div class="name">radon</div>
+        <div class="atomic-mass">[222]</div>
+      </div>
+
+      <!-- Chu kỳ 7 (chính) -->
+      <div class="element Fr alkali-metal">
+        <div class="atomic-number">87</div>
+        <div class="symbol">Fr</div>
+        <div class="name">francium</div>
+        <div class="atomic-mass">[223]</div>
+      </div>
+      <div class="element Ra alkaline-earth-metal">
+        <div class="atomic-number">88</div>
+        <div class="symbol">Ra</div>
+        <div class="name">radium</div>
+        <div class="atomic-mass">[226]</div>
+      </div>
+      <!-- Actinides block sẽ được đặt ở row 9, col 3-17 -->
+      <div class="empty"></div> <!-- Placeholder for Actinides group -->
+      <div class="element Rf transition-metal">
+        <div class="atomic-number">104</div>
+        <div class="symbol">Rf</div>
+        <div class="name">rutherfordium</div>
+        <div class="atomic-mass">[267]</div>
+      </div>
+      <div class="element Db transition-metal">
+        <div class="atomic-number">105</div>
+        <div class="symbol">Db</div>
+        <div class="name">dubnium</div>
+        <div class="atomic-mass">[268]</div>
+      </div>
+      <div class="element Sg transition-metal">
+        <div class="atomic-number">106</div>
+        <div class="symbol">Sg</div>
+        <div class="name">seaborgium</div>
+        <div class="atomic-mass">[269]</div>
+      </div>
+      <div class="element Bh transition-metal">
+        <div class="atomic-number">107</div>
+        <div class="symbol">Bh</div>
+        <div class="name">bohrium</div>
+        <div class="atomic-mass">[270]</div>
+      </div>
+      <div class="element Hs transition-metal">
+        <div class="atomic-number">108</div>
+        <div class="symbol">Hs</div>
+        <div class="name">hassium</div>
+        <div class="atomic-mass">[269]</div>
+      </div>
+      <div class="element Mt transition-metal">
+        <div class="atomic-number">109</div>
+        <div class="symbol">Mt</div>
+        <div class="name">meitnerium</div>
+        <div class="atomic-mass">[278]</div>
+      </div>
+      <div class="element Ds transition-metal">
+        <div class="atomic-number">110</div>
+        <div class="symbol">Ds</div>
+        <div class="name">darmstadtium</div>
+        <div class="atomic-mass">[281]</div>
+      </div>
+      <div class="element Rg transition-metal">
+        <div class="atomic-number">111</div>
+        <div class="symbol">Rg</div>
+        <div class="name">roentgenium</div>
+        <div class="atomic-mass">[282]</div>
+      </div>
+      <div class="element Cn transition-metal">
+        <div class="atomic-number">112</div>
+        <div class="symbol">Cn</div>
+        <div class="name">copernicium</div>
+        <div class="atomic-mass">[285]</div>
+      </div>
+      <!-- Các nguyên tố còn lại (Uut, Fl, ...) không hiển thị trong ví dụ này -->
+      <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+    </div>
+
+    <!-- Khối Lanthanides -->
+    <div class="lanthanides">
+      <div class="element La lanthanide">
+        <div class="atomic-number">57</div>
+        <div class="symbol">La</div>
+        <div class="name">lanthanum</div>
+        <div class="atomic-mass">138.91</div>
+      </div>
+      <div class="element Ce lanthanide">
+        <div class="atomic-number">58</div>
+        <div class="symbol">Ce</div>
+        <div class="name">cerium</div>
+        <div class="atomic-mass">140.12</div>
+      </div>
+      <div class="element Pr lanthanide">
+        <div class="atomic-number">59</div>
+        <div class="symbol">Pr</div>
+        <div class="name">praseodymium</div>
+        <div class="atomic-mass">140.91</div>
+      </div>
+      <div class="element Nd lanthanide">
+        <div class="atomic-number">60</div>
+        <div class="symbol">Nd</div>
+        <div class="name">neodymium</div>
+        <div class="atomic-mass">144.24</div>
+      </div>
+      <div class="element Pm lanthanide">
+        <div class="atomic-number">61</div>
+        <div class="symbol">Pm</div>
+        <div class="name">promethium</div>
+        <div class="atomic-mass">[145]</div>
+      </div>
+      <div class="element Sm lanthanide">
+        <div class="atomic-number">62</div>
+        <div class="symbol">Sm</div>
+        <div class="name">samarium</div>
+        <div class="atomic-mass">150.36</div>
+      </div>
+      <div class="element Eu lanthanide">
+        <div class="atomic-number">63</div>
+        <div class="symbol">Eu</div>
+        <div class="name">europium</div>
+        <div class="atomic-mass">151.96</div>
+      </div>
+      <div class="element Gd lanthanide">
+        <div class="atomic-number">64</div>
+        <div class="symbol">Gd</div>
+        <div class="name">gadolinium</div>
+        <div class="atomic-mass">157.25</div>
+      </div>
+      <div class="element Tb lanthanide">
+        <div class="atomic-number">65</div>
+        <div class="symbol">Tb</div>
+        <div class="name">terbium</div>
+        <div class="atomic-mass">158.93</div>
+      </div>
+      <div class="element Dy lanthanide">
+        <div class="atomic-number">66</div>
+        <div class="symbol">Dy</div>
+        <div class="name">dysprosium</div>
+        <div class="atomic-mass">162.50</div>
+      </div>
+      <div class="element Ho lanthanide">
+        <div class="atomic-number">67</div>
+        <div class="symbol">Ho</div>
+        <div class="name">holmium</div>
+        <div class="atomic-mass">164.93</div>
+      </div>
+      <div class="element Er lanthanide">
+        <div class="atomic-number">68</div>
+        <div class="symbol">Er</div>
+        <div class="name">erbium</div>
+        <div class="atomic-mass">167.26</div>
+      </div>
+      <div class="element Tm lanthanide">
+        <div class="atomic-number">69</div>
+        <div class="symbol">Tm</div>
+        <div class="name">thulium</div>
+        <div class="atomic-mass">168.93</div>
+      </div>
+      <div class="element Yb lanthanide">
+        <div class="atomic-number">70</div>
+        <div class="symbol">Yb</div>
+        <div class="name">ytterbium</div>
+        <div class="atomic-mass">173.05</div>
+      </div>
+      <div class="element Lu lanthanide">
+        <div class="atomic-number">71</div>
+        <div class="symbol">Lu</div>
+        <div class="name">lutetium</div>
+        <div class="atomic-mass">174.97</div>
+      </div>
+    </div>
+
+    <!-- Khối Actinides -->
+    <div class="actinides">
+      <div class="element Ac actinide">
+        <div class="atomic-number">89</div>
+        <div class="symbol">Ac</div>
+        <div class="name">actinium</div>
+        <div class="atomic-mass">[227]</div>
+      </div>
+      <div class="element Th actinide">
+        <div class="atomic-number">90</div>
+        <div class="symbol">Th</div>
+        <div class="name">thorium</div>
+        <div class="atomic-mass">232.04</div>
+      </div>
+      <div class="element Pa actinide">
+        <div class="atomic-number">91</div>
+        <div class="symbol">Pa</div>
+        <div class="name">protactinium</div>
+        <div class="atomic-mass">231.04</div>
+      </div>
+      <div class="element U actinide">
+        <div class="atomic-number">92</div>
+        <div class="symbol">U</div>
+        <div class="name">uranium</div>
+        <div class="atomic-mass">238.03</div>
+      </div>
+      <div class="element Np actinide">
+        <div class="atomic-number">93</div>
+        <div class="symbol">Np</div>
+        <div class="name">neptunium</div>
+        <div class="atomic-mass">[237]</div>
+      </div>
+      <div class="element Pu actinide">
+        <div class="atomic-number">94</div>
+        <div class="symbol">Pu</div>
+        <div class="name">plutonium</div>
+        <div class="atomic-mass">[244]</div>
+      </div>
+      <div class="element Am actinide">
+        <div class="atomic-number">95</div>
+        <div class="symbol">Am</div>
+        <div class="name">americium</div>
+        <div class="atomic-mass">[243]</div>
+      </div>
+      <div class="element Cm actinide">
+        <div class="atomic-number">96</div>
+        <div class="symbol">Cm</div>
+        <div class="name">curium</div>
+        <div class="atomic-mass">[247]</div>
+      </div>
+      <div class="element Bk actinide">
+        <div class="atomic-number">97</div>
+        <div class="symbol">Bk</div>
+        <div class="name">berkelium</div>
+        <div class="atomic-mass">[247]</div>
+      </div>
+      <div class="element Cf actinide">
+        <div class="atomic-number">98</div>
+        <div class="symbol">Cf</div>
+        <div class="name">californium</div>
+        <div class="atomic-mass">[251]</div>
+      </div>
+      <div class="element Es actinide">
+        <div class="atomic-number">99</div>
+        <div class="symbol">Es</div>
+        <div class="name">einsteinium</div>
+        <div class="atomic-mass">[252]</div>
+      </div>
+      <div class="element Fm actinide">
+        <div class="atomic-number">100</div>
+        <div class="symbol">Fm</div>
+        <div class="name">fermium</div>
+        <div class="atomic-mass">[257]</div>
+      </div>
+      <div class="element Md actinide">
+        <div class="atomic-number">101</div>
+        <div class="symbol">Md</div>
+        <div class="name">mendelevium</div>
+        <div class="atomic-mass">[258]</div>
+      </div>
+      <div class="element No actinide">
+        <div class="atomic-number">102</div>
+        <div class="symbol">No</div>
+        <div class="name">nobelium</div>
+        <div class="atomic-mass">[259]</div>
+      </div>
+      <div class="element Lr actinide">
+        <div class="atomic-number">103</div>
+        <div class="symbol">Lr</div>
+        <div class="name">lawrencium</div>
+        <div class="atomic-mass">[266]</div>
+      </div>
+    </div>
+
+    <!-- Chú giải -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #FF6666;"></div>
+        <span class="legend-text">Kim loại kiềm (Alkali Metals)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #66FF66;"></div>
+        <span class="legend-text">Kim loại kiềm thổ (Alkaline Earth Metals)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #FFFF66;"></div>
+        <span class="legend-text">Kim loại chuyển tiếp (Transition Metals)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #FFCC66;"></div>
+        <span class="legend-text">Lanthanides</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #FF99CC;"></div>
+        <span class="legend-text">Actinides</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #6699FF;"></div>
+        <span class="legend-text">Kim loại sau chuyển tiếp (Post-transition Metals)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #CC66FF;"></div>
+        <span class="legend-text">Á kim (Metalloids)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #66FFFF;"></div>
+        <span class="legend-text">Phi kim hoạt động (Reactive Nonmetals)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #00CED1;"></div>
+        <span class="legend-text">Halogens</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #9966FF;"></div>
+        <span class="legend-text">Khí hiếm (Noble Gases)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: #CCCCCC;"></div>
+        <span class="legend-text">Hydrogen</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
